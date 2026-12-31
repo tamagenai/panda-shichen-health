@@ -7,17 +7,22 @@
     BACK_ATLAS_PINS,
     MERIDIAN_SVG_LABELS,
   } = window.MeridianStudyData;
+  const { OVERVIEW_VERSE: BDJ_VERSE, FORMS: BDJ_FORMS } = window.BaduanjinData;
   const MASTERED_KEY = 'panda_meridian_mastered_v1';
+  const BDJ_DONE_KEY = 'panda_baduanjin_done_v1';
 
   const studyState = {
-    mode: 'shichen', // shichen | meridians | moxa
+    mode: 'shichen', // shichen | meridians | moxa | baduanjin
     groupFilter: 'all', // all | twelve | ren | du | extra
     search: '',
     blurVerses: false,
     showAtlasLabels: true,
     speechRate: 0.88,
     speakingKey: null,
-    mastered: loadMastered(),
+    guidingBdj: false,
+    guidingFormId: null,
+    mastered: loadSet(MASTERED_KEY),
+    bdjDone: loadSet(BDJ_DONE_KEY),
   };
 
   const els = {
@@ -25,6 +30,7 @@
     shichenWorkspace: document.getElementById('shichenWorkspace'),
     meridiansWorkspace: document.getElementById('meridiansWorkspace'),
     moxaWorkspace: document.getElementById('moxaWorkspace'),
+    baduanjinWorkspace: document.getElementById('baduanjinWorkspace'),
     lightbox: document.getElementById('atlasLightbox'),
     lightboxImg: document.getElementById('lightboxImg'),
     lightboxCaption: document.getElementById('lightboxCaption'),
@@ -66,6 +72,8 @@
       window.speechSynthesis.cancel();
     }
     studyState.speakingKey = null;
+    studyState.guidingBdj = false;
+    studyState.guidingFormId = null;
     updateSpeakingButtons();
   }
 
@@ -116,9 +124,9 @@
       .replace(/>/g, '&gt;');
   }
 
-  function loadMastered() {
+  function loadSet(key) {
     try {
-      const raw = localStorage.getItem(MASTERED_KEY);
+      const raw = localStorage.getItem(key);
       if (raw) {
         const arr = JSON.parse(raw);
         if (Array.isArray(arr)) return new Set(arr);
@@ -127,10 +135,14 @@
     return new Set();
   }
 
-  function saveMastered() {
+  function saveSet(key, setObj) {
     try {
-      localStorage.setItem(MASTERED_KEY, JSON.stringify(Array.from(studyState.mastered)));
+      localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
     } catch (_) {}
+  }
+
+  function saveMastered() {
+    saveSet(MASTERED_KEY, studyState.mastered);
   }
 
   function openLightbox(src, caption) {
@@ -671,6 +683,226 @@
     updateSpeakingButtons();
   }
 
+  function startBaduanjinGuidedRoutine() {
+    if (!('speechSynthesis' in window)) {
+      alert('当前浏览器暂不支持语音带练，建议使用 Chrome / Edge / Safari。');
+      return;
+    }
+
+    if (studyState.guidingBdj) {
+      stopSpeech();
+      renderBaduanjinView();
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    studyState.guidingBdj = true;
+
+    const queue = [
+      { id: null, text: `八段锦全套语音带练现在开始。${BDJ_VERSE.prep}` },
+      ...BDJ_FORMS.map((f) => ({ id: f.id, text: f.voiceGuide })),
+      { id: null, text: `${BDJ_VERSE.closing}。八段锦全套练习圆满完成，辛苦啦！` },
+    ];
+
+    let idx = 0;
+    function speakNext() {
+      if (!studyState.guidingBdj || idx >= queue.length) {
+        studyState.guidingBdj = false;
+        studyState.guidingFormId = null;
+        renderBaduanjinView();
+        return;
+      }
+
+      const step = queue[idx++];
+      studyState.guidingFormId = step.id;
+      renderBaduanjinView();
+
+      if (step.id) {
+        const card = document.querySelector(`[data-bdj-card="${step.id}"]`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      const utter = new SpeechSynthesisUtterance(step.text);
+      utter.lang = 'zh-CN';
+      utter.rate = Math.max(0.7, studyState.speechRate - 0.06);
+      const voice = cachedZhVoice || pickZhVoice();
+      if (voice) {
+        cachedZhVoice = voice;
+        utter.voice = voice;
+      }
+      utter.onend = () => {
+        if (studyState.guidingBdj) speakNext();
+      };
+      utter.onerror = () => {
+        studyState.guidingBdj = false;
+        studyState.guidingFormId = null;
+        renderBaduanjinView();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    speakNext();
+  }
+
+  function renderBaduanjinView() {
+    const doneCount = studyState.bdjDone.size;
+    const total = BDJ_FORMS.length;
+    const pct = Math.round((doneCount / total) * 100);
+    const fullVerseSpeak = `${BDJ_VERSE.title}。${BDJ_VERSE.lines.join('')}`;
+
+    els.baduanjinWorkspace.innerHTML = `
+      <section class="moxa-hero-card">
+        <div class="atlas-header-row" style="margin-bottom: 8px;">
+          <div>
+            <h2 style="font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 4px;">
+              🧘 健身气功 · 八段锦全套功法跟练
+            </h2>
+            <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+              八式动作对应调理三焦、肺、脾胃、心肾、肝胆与督脉，动作柔和连绵，适合每天早晚练习 10–15 分钟。
+            </p>
+          </div>
+          <div class="atlas-controls-right">
+            <div class="speech-rate-box">
+              <span>🔊 语速：</span>
+              <button type="button" class="rate-btn ${studyState.speechRate === 0.72 ? 'is-active' : ''}" data-bdj-rate="0.72">慢</button>
+              <button type="button" class="rate-btn ${studyState.speechRate === 0.88 ? 'is-active' : ''}" data-bdj-rate="0.88">中</button>
+              <button type="button" class="rate-btn ${studyState.speechRate === 1.08 ? 'is-active' : ''}" data-bdj-rate="1.08">快</button>
+            </div>
+            <button type="button" id="bdjGuidedBtn" class="btn btn-pdf btn-compact">
+              ${studyState.guidingBdj ? '⏹ 停止语音带练' : '🎧 开始全套语音带练'}
+            </button>
+            <div class="atlas-progress-box">
+              <div class="atlas-progress-label">
+                <span>今日练习打卡</span>
+                <span>${doneCount} / ${total} 式 (${pct}%)</span>
+              </div>
+              <div class="atlas-progress-track">
+                <div class="atlas-progress-fill" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <img
+          src="assets/baduanjin-guide.jpg"
+          alt="八段锦水墨养生功法插图"
+          data-zoom-src="assets/baduanjin-guide.jpg"
+          data-zoom-cap="八段锦经典动作水墨插图：两手托天理三焦 · 左右开弓似射雕 · 调理脾胃须单举"
+        />
+        <p style="font-size: 0.8rem; color: var(--ink-muted); text-align: center;">
+          🔍 八段锦代表招式水墨示意（点击放大）
+        </p>
+      </section>
+
+      <section class="bdj-verse-banner">
+        <div class="verse-card-head">
+          <h3 style="font-family: var(--font-serif); font-size: 1.12rem; color: var(--seal-red);">📜 ${BDJ_VERSE.title}</h3>
+          <div style="display: flex; gap: 8px;">
+            <button
+              type="button"
+              class="speak-btn"
+              data-speak-text="${escapeAttr(fullVerseSpeak)}"
+              data-speak-key="bdj-overview-verse"
+              data-label-idle="🔊 朗读总歌诀"
+            >🔊 朗读总歌诀</button>
+            ${doneCount > 0 ? '<button type="button" id="resetBdjBtn" class="btn btn-now btn-compact">重置今日打卡</button>' : ''}
+          </div>
+        </div>
+        <div
+          class="bdj-verse-lines is-clickable-speak"
+          data-speak-text="${escapeAttr(fullVerseSpeak)}"
+          data-speak-key="bdj-overview-txt"
+          title="点击朗读八段锦总歌诀"
+        >
+          ${BDJ_VERSE.lines.map((l) => `<div>${l}</div>`).join('')}
+        </div>
+        <div class="bdj-prep-notes">
+          <div class="bdj-prep-box">${BDJ_VERSE.prep}</div>
+          <div class="bdj-prep-box">${BDJ_VERSE.closing}</div>
+        </div>
+      </section>
+
+      <section class="bdj-grid">
+        ${BDJ_FORMS.map((f) => {
+          const practiced = studyState.bdjDone.has(f.id);
+          const guiding = studyState.guidingFormId === f.id;
+          return `
+            <article class="bdj-card ${practiced ? 'is-practiced' : ''} ${guiding ? 'is-guiding' : ''}" data-bdj-card="${f.id}">
+              <div class="bdj-svg-box">
+                <svg viewBox="0 0 140 165" role="img" aria-label="${f.num} ${f.name} 动作示意图">
+                  ${f.svg}
+                </svg>
+                <div class="meridian-svg-label">${f.num}${guiding ? ' · 正在带练' : ''}</div>
+              </div>
+              <div>
+                <div class="meridian-head" style="margin-bottom: 6px;">
+                  <div class="meridian-title-line">
+                    <h3 style="font-size: 1.12rem;">${f.num} · ${f.name}</h3>
+                  </div>
+                  <div style="display: flex; gap: 6px; align-items: center;">
+                    <button
+                      type="button"
+                      class="speak-btn speak-btn-mini"
+                      data-speak-text="${escapeAttr(f.voiceGuide)}"
+                      data-speak-key="bdj-${f.id}"
+                      data-label-idle="🔊 听口令"
+                    >🔊 听口令</button>
+                    <button type="button" class="master-btn ${practiced ? 'is-mastered' : ''}" data-bdj-done="${f.id}">
+                      ${practiced ? '✅ 已练' : '○ 打卡'}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="bdj-meta"><strong>对应经络：</strong>${f.meridian}（${f.organs}）</div>
+                <div class="bdj-meta"><strong>养生功效：</strong>${f.benefit}</div>
+
+                <ol class="bdj-steps">
+                  ${f.steps.map((s) => `<li>${s}</li>`).join('')}
+                </ol>
+
+                <div class="bdj-breath">🌬️ 呼吸配合：${f.breath}</div>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </section>
+    `;
+
+    els.baduanjinWorkspace.querySelectorAll('[data-zoom-src]').forEach((el) => {
+      el.addEventListener('click', () => openLightbox(el.dataset.zoomSrc, el.dataset.zoomCap));
+    });
+    els.baduanjinWorkspace.querySelectorAll('[data-bdj-rate]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studyState.speechRate = Number(btn.dataset.bdjRate);
+        renderBaduanjinView();
+      });
+    });
+    const guidedBtn = document.getElementById('bdjGuidedBtn');
+    if (guidedBtn) guidedBtn.addEventListener('click', startBaduanjinGuidedRoutine);
+
+    const resetBtn = document.getElementById('resetBdjBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        studyState.bdjDone.clear();
+        saveSet(BDJ_DONE_KEY, studyState.bdjDone);
+        renderBaduanjinView();
+      });
+    }
+
+    els.baduanjinWorkspace.querySelectorAll('[data-bdj-done]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.bdjDone;
+        if (studyState.bdjDone.has(id)) studyState.bdjDone.delete(id);
+        else studyState.bdjDone.add(id);
+        saveSet(BDJ_DONE_KEY, studyState.bdjDone);
+        renderBaduanjinView();
+      });
+    });
+
+    bindSpeakTriggers(els.baduanjinWorkspace);
+    updateSpeakingButtons();
+  }
+
   function switchMode(mode) {
     stopSpeech();
     studyState.mode = mode;
@@ -683,9 +915,11 @@
     els.shichenWorkspace.hidden = mode !== 'shichen';
     els.meridiansWorkspace.hidden = mode !== 'meridians';
     els.moxaWorkspace.hidden = mode !== 'moxa';
+    els.baduanjinWorkspace.hidden = mode !== 'baduanjin';
 
     if (mode === 'meridians') renderMeridiansView();
     if (mode === 'moxa') renderMoxaView();
+    if (mode === 'baduanjin') renderBaduanjinView();
   }
 
   function init() {
