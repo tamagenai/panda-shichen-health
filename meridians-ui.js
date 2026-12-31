@@ -7,7 +7,7 @@
     BACK_ATLAS_PINS,
     MERIDIAN_SVG_LABELS,
   } = window.MeridianStudyData;
-  const { OVERVIEW_VERSE: BDJ_VERSE, FORMS: BDJ_FORMS } = window.BaduanjinData;
+  const { OVERVIEW_VERSE: BDJ_VERSE, FORMS: BDJ_FORMS, SCROLL_PAGES: BDJ_SCROLL_PAGES } = window.BaduanjinData;
   const MASTERED_KEY = 'panda_meridian_mastered_v1';
   const BDJ_DONE_KEY = 'panda_baduanjin_done_v1';
 
@@ -21,6 +21,7 @@
     speakingKey: null,
     guidingBdj: false,
     guidingFormId: null,
+    bdjScrollIndex: 0,
     mastered: loadSet(MASTERED_KEY),
     bdjDone: loadSet(BDJ_DONE_KEY),
   };
@@ -715,6 +716,10 @@
 
       const step = queue[idx++];
       studyState.guidingFormId = step.id;
+      if (step.id) {
+        const pageIdx = BDJ_SCROLL_PAGES.findIndex((p) => p.formIds.includes(step.id));
+        if (pageIdx >= 0) studyState.bdjScrollIndex = pageIdx;
+      }
       renderBaduanjinView();
 
       if (step.id) {
@@ -783,15 +788,39 @@
           </div>
         </div>
 
-        <img
-          src="assets/baduanjin-guide.jpg"
-          alt="八段锦水墨养生功法插图"
-          data-zoom-src="assets/baduanjin-guide.jpg"
-          data-zoom-cap="八段锦经典动作水墨插图：两手托天理三焦 · 左右开弓似射雕 · 调理脾胃须单举"
-        />
-        <p style="font-size: 0.8rem; color: var(--ink-muted); text-align: center;">
-          🔍 八段锦代表招式水墨示意（点击放大）
-        </p>
+        <div class="bdj-carousel">
+          <div class="bdj-carousel-topbar">
+            <span class="bdj-page-badge">${BDJ_SCROLL_PAGES[studyState.bdjScrollIndex].title}</span>
+            <div class="bdj-carousel-nav">
+              <button type="button" id="bdjPrevPageBtn" class="btn btn-now btn-compact" aria-label="上一页">← 上一页</button>
+              <div class="bdj-page-dots">
+                ${BDJ_SCROLL_PAGES.map(
+                  (p, i) => `
+                  <button type="button" class="bdj-dot-btn ${i === studyState.bdjScrollIndex ? 'is-active' : ''}" data-bdj-page="${i}">
+                    ${p.shortLabel}
+                  </button>
+                `
+                ).join('')}
+              </div>
+              <button type="button" id="bdjNextPageBtn" class="btn btn-pdf btn-compact" aria-label="下一页">下一页 →</button>
+            </div>
+          </div>
+
+          <div class="bdj-carousel-stage">
+            <button type="button" id="bdjSidePrevBtn" class="bdj-arrow-overlay is-prev" aria-label="上一页">←</button>
+            <img
+              src="${BDJ_SCROLL_PAGES[studyState.bdjScrollIndex].src}"
+              alt="${BDJ_SCROLL_PAGES[studyState.bdjScrollIndex].caption}"
+              data-zoom-src="${BDJ_SCROLL_PAGES[studyState.bdjScrollIndex].src}"
+              data-zoom-cap="${BDJ_SCROLL_PAGES[studyState.bdjScrollIndex].title} — ${BDJ_SCROLL_PAGES[studyState.bdjScrollIndex].caption}"
+            />
+            <button type="button" id="bdjSideNextBtn" class="bdj-arrow-overlay is-next" aria-label="下一页">→</button>
+          </div>
+
+          <p class="bdj-carousel-caption">
+            🔍 ${BDJ_SCROLL_PAGES[studyState.bdjScrollIndex].caption}（点击插图可放大 · 支持键盘 ← / → 翻页）
+          </p>
+        </div>
       </section>
 
       <section class="bdj-verse-banner">
@@ -877,6 +906,32 @@
         renderBaduanjinView();
       });
     });
+    const goPrev = () => {
+      studyState.bdjScrollIndex =
+        (studyState.bdjScrollIndex - 1 + BDJ_SCROLL_PAGES.length) % BDJ_SCROLL_PAGES.length;
+      renderBaduanjinView();
+    };
+    const goNext = () => {
+      studyState.bdjScrollIndex = (studyState.bdjScrollIndex + 1) % BDJ_SCROLL_PAGES.length;
+      renderBaduanjinView();
+    };
+
+    const prevBtn = document.getElementById('bdjPrevPageBtn');
+    const nextBtn = document.getElementById('bdjNextPageBtn');
+    const sidePrev = document.getElementById('bdjSidePrevBtn');
+    const sideNext = document.getElementById('bdjSideNextBtn');
+    if (prevBtn) prevBtn.addEventListener('click', goPrev);
+    if (nextBtn) nextBtn.addEventListener('click', goNext);
+    if (sidePrev) sidePrev.addEventListener('click', goPrev);
+    if (sideNext) sideNext.addEventListener('click', goNext);
+
+    els.baduanjinWorkspace.querySelectorAll('[data-bdj-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studyState.bdjScrollIndex = Number(btn.dataset.bdjPage);
+        renderBaduanjinView();
+      });
+    });
+
     const guidedBtn = document.getElementById('bdjGuidedBtn');
     if (guidedBtn) guidedBtn.addEventListener('click', startBaduanjinGuidedRoutine);
 
@@ -933,6 +988,16 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !els.lightbox.hidden) closeLightbox();
+      if (studyState.mode === 'baduanjin' && els.lightbox.hidden) {
+        if (e.key === 'ArrowRight') {
+          studyState.bdjScrollIndex = (studyState.bdjScrollIndex + 1) % BDJ_SCROLL_PAGES.length;
+          renderBaduanjinView();
+        } else if (e.key === 'ArrowLeft') {
+          studyState.bdjScrollIndex =
+            (studyState.bdjScrollIndex - 1 + BDJ_SCROLL_PAGES.length) % BDJ_SCROLL_PAGES.length;
+          renderBaduanjinView();
+        }
+      }
     });
   }
 

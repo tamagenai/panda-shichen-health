@@ -1587,3 +1587,118 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Baduanjin Multi-Page Scroll Carousel ===== */
+.bdj-carousel {
+  margin-top: 12px;
+}
+
+.bdj-carousel-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bdj-page-badge {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--seal-red);
+  background: rgba(194, 73, 51, 0.09);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.bdj-carousel-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bdj-page-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.bdj-dot-btn {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bdj-dot-btn.is-active {
+  background: var(--ink-primary);
+  color: #fff;
+  border-color: var(--ink-primary);
+}
+
+.bdj-carousel-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bdj-carousel-stage img {
+  width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  background: #fbf7ee;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  margin: 0;
+  cursor: zoom-in;
+}
+
+.bdj-arrow-overlay {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--ink-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 36, 31, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  z-index: 3;
+}
+
+.bdj-arrow-overlay:hover {
+  background: var(--seal-red);
+  color: #fff;
+  border-color: var(--seal-red);
+}
+
+.bdj-arrow-overlay.is-prev {
+  left: 12px;
+}
+
+.bdj-arrow-overlay.is-next {
+  right: 12px;
+}
+
+.bdj-carousel-caption {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-align: center;
+  margin-top: 8px;
+}

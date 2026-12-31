@@ -179,8 +179,33 @@ window.BaduanjinData = (function () {
     },
   ];
 
+  const SCROLL_PAGES = [
+    {
+      src: 'assets/baduanjin-guide.jpg',
+      shortLabel: '第一 ～ 三式',
+      title: '第 1 页 / 共 3 页（第一式 ～ 第三式）',
+      caption: '左：第一式 两手托天理三焦 ｜ 中：第二式 左右开弓似射雕 ｜ 右：第三式 调理脾胃须单举',
+      formIds: ['bdj-1', 'bdj-2', 'bdj-3'],
+    },
+    {
+      src: 'assets/baduanjin-page2.jpg',
+      shortLabel: '第四 ～ 六式',
+      title: '第 2 页 / 共 3 页（第四式 ～ 第六式）',
+      caption: '左：第四式 五劳七伤往后瞧 ｜ 中：第五式 摇头摆尾去心火 ｜ 右：第六式 两手攀足固肾腰',
+      formIds: ['bdj-4', 'bdj-5', 'bdj-6'],
+    },
+    {
+      src: 'assets/baduanjin-page3.jpg',
+      shortLabel: '第七 ～ 八式',
+      title: '第 3 页 / 共 3 页（第七式 ～ 第八式）',
+      caption: '左：第七式 攒拳怒目增气力 ｜ 右：第八式 背后七颠百病消',
+      formIds: ['bdj-7', 'bdj-8'],
+    },
+  ];
+
   return {
     OVERVIEW_VERSE,
     FORMS,
+    SCROLL_PAGES,
   };
 })();
