@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>パンダと学ぶ 時辰ごとの健康法</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero-header">
+        <div class="mascot-frame" aria-hidden="true">
+          <img
+            src="assets/panda-mascot.jpg"
+            alt="パンダの藩宝（パンバオ）"
+            onerror="this.style.display='none'; this.parentElement.textContent='🐼'; this.parentElement.style.fontSize='2.5rem';"
+          />
+        </div>
+
+        <div class="hero-title-group">
+          <h1>
+            パンダと学ぶ <ruby>時辰<rt>じしん</rt></ruby>ごとの健康法
+          </h1>
+          <div class="panda-bubble" id="pandaGreeting"></div>
+        </div>
+
+        <div class="header-actions">
+          <a
+            id="headerPdfLink"
+            class="btn btn-pdf"
+            href="https://drive.google.com/file/d/1uHQbn6uz7SYXQbfIvTpNZjSDWC08k3rh/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📄 原稿PDFを開く
+          </a>
+          <button type="button" id="nowBtn" class="btn btn-now">
+            🕒 現在の時刻に合わせる
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace-grid">
+        <!-- Left: Time Selector & 12-Shichen Interactive Clock -->
+        <section class="clock-panel" aria-label="時刻・時辰の選択">
+          <div class="panel-heading">
+            <h2>時刻・時辰を選ぶ</h2>
+            <span class="live-clock-badge" id="liveClockBadge">現在 --:--</span>
+          </div>
+
+          <div class="time-control-box">
+            <div class="time-control-top">
+              <label for="timeInput">時刻を指定</label>
+              <input type="time" id="timeInput" class="time-input" value="10:00" />
+            </div>
+            <input
+              type="range"
+              id="timeSlider"
+              class="time-slider"
+              min="0"
+              max="1439"
+              step="15"
+              value="600"
+              aria-label="時刻スライダー"
+            />
+            <div class="slider-ticks">
+              <span>0時</span>
+              <span>6時</span>
+              <span>12時</span>
+              <span>18時</span>
+              <span>24時</span>
+            </div>
+          </div>
+
+          <div class="dial-wrapper">
+            <svg
+              id="shichenDial"
+              class="shichen-dial"
+              viewBox="0 0 320 320"
+              role="img"
+              aria-label="十二時辰時計"
+            ></svg>
+          </div>
+
+          <div class="shichen-pills" id="shichenPills"></div>
+        </section>
+
+        <!-- Right: 6 Categorized Health Explanations -->
+        <section class="detail-panel" aria-live="polite">
+          <div class="shichen-banner" id="shichenBanner"></div>
+
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="健康法の項目フィルター"></div>
+
+          <div class="cards-grid" id="cardsGrid"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-notes">
+          <p>※時辰とは…1日を12分割したうちの一つの時間。現代の約2時間に相当します。</p>
+          <p>
+            ※以上の内容は健康法であり、薬の代わりに使用することはできません。医師の意見と個人の体の状況に基づいて行ってください。
+          </p>
+          <p>出典：『人民中国』2025年連載「パンダと学ぶ 時辰ごとの健康法」（李昀＝文・イラスト）</p>
+        </div>
+        <a
+          class="footer-link"
+          href="https://drive.google.com/file/d/1uHQbn6uz7SYXQbfIvTpNZjSDWC08k3rh/view?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          原稿PDF（Google Drive）を見る ↗
+        </a>
+      </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
