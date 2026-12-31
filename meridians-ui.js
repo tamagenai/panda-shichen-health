@@ -217,13 +217,9 @@
     `;
   }
 
-  function renderMeridiansView() {
-    const masteredCount = studyState.mastered.size;
-    const totalCount = MERIDIANS.length;
-    const pct = Math.round((masteredCount / totalCount) * 100);
-
+  function getFilteredMeridians() {
     const q = studyState.search.trim().toLowerCase();
-    const filtered = MERIDIANS.filter((m) => {
+    return MERIDIANS.filter((m) => {
       if (studyState.groupFilter !== 'all' && m.group !== studyState.groupFilter) return false;
       if (!q) return true;
       const hay = [
@@ -238,6 +234,119 @@
         .toLowerCase();
       return hay.includes(q);
     });
+  }
+
+  function buildMeridianCardsHtml(filtered) {
+    if (!filtered.length) {
+      return `<div class="unavailable-card"><h3>未找到匹配的经络或穴位</h3><p>试试清空搜索关键词或切换到「全部」。</p></div>`;
+    }
+    return filtered
+      .map((m) => {
+        const isMastered = studyState.mastered.has(m.id);
+        const verseSpeak = `${m.verseTitle}。${m.verse.join('')}`;
+        return `
+          <article class="meridian-card ${isMastered ? 'is-mastered' : ''}">
+            ${buildBodySvg(m)}
+            <div>
+              <div class="meridian-head">
+                <div class="meridian-title-line">
+                  <h3>${m.name}</h3>
+                  <span class="m-badge is-red">${m.shichen}</span>
+                  <span class="m-badge is-green">共 ${m.pointCount} 穴</span>
+                  <span class="m-badge">${m.element}</span>
+                </div>
+                <div style="display: flex; gap: 6px; align-items: center;">
+                  <button
+                    type="button"
+                    class="speak-btn"
+                    data-speak-text="${escapeAttr(m.name + '，' + m.shichen + '。' + m.route)}"
+                    data-speak-key="route-${m.id}"
+                    data-label-idle="🔊 听循行"
+                  >🔊 听循行</button>
+                  <button type="button" class="master-btn ${isMastered ? 'is-mastered' : ''}" data-master="${m.id}">
+                    ${isMastered ? '✅ 已掌握' : '○ 标记已掌握'}
+                  </button>
+                </div>
+              </div>
+
+              <p class="meridian-route">
+                <strong>循行与特点：</strong>${m.route}（${m.pair}）
+              </p>
+
+              <div class="meridian-verse-box">
+                <div class="verse-box-head">
+                  <strong>📜 ${m.verseTitle}</strong>
+                  <button
+                    type="button"
+                    class="speak-btn"
+                    data-speak-text="${escapeAttr(verseSpeak)}"
+                    data-speak-key="verse-${m.id}"
+                    data-label-idle="🔊 朗读歌诀"
+                  >🔊 朗读歌诀</button>
+                </div>
+                <p
+                  class="is-clickable-speak ${studyState.blurVerses ? 'verse-lines is-blurred' : ''}"
+                  data-speak-text="${escapeAttr(verseSpeak)}"
+                  data-speak-key="verse-txt-${m.id}"
+                  title="点击朗读分经歌诀"
+                >
+                  ${m.verse.join('<br />')}
+                </p>
+              </div>
+
+              <div class="points-grid">
+                ${m.keyPoints
+                  .map((p, idx) => {
+                    const ptSpeak = `${p.name}穴。定位：${p.location}。主治：${p.effect}。艾灸或手法：${p.moxa}`;
+                    return `
+                  <div class="point-item">
+                    <div class="point-item-head">
+                      <span class="point-item-name">● ${p.name}</span>
+                      <button
+                        type="button"
+                        class="speak-btn speak-btn-mini"
+                        data-speak-text="${escapeAttr(ptSpeak)}"
+                        data-speak-key="pt-${m.id}-${idx}"
+                        data-label-idle="🔊 听"
+                      >🔊 听</button>
+                    </div>
+                    <p><strong>定位：</strong>${p.location}</p>
+                    <p><strong>主治：</strong>${p.effect}</p>
+                    <p class="point-moxa">🔥 艾灸/手法：${p.moxa}</p>
+                  </div>
+                `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function updateMeridianResultsOnly() {
+    const listEl = document.getElementById('meridianResultsList');
+    if (!listEl) return;
+    listEl.innerHTML = buildMeridianCardsHtml(getFilteredMeridians());
+    bindSpeakTriggers(listEl);
+    listEl.querySelectorAll('[data-master]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.master;
+        if (studyState.mastered.has(id)) studyState.mastered.delete(id);
+        else studyState.mastered.add(id);
+        saveMastered();
+        renderMeridiansView();
+      });
+    });
+    updateSpeakingButtons();
+  }
+
+  function renderMeridiansView() {
+    const masteredCount = studyState.mastered.size;
+    const totalCount = MERIDIANS.length;
+    const pct = Math.round((masteredCount / totalCount) * 100);
+    const filtered = getFilteredMeridians();
 
     const groups = [
       { key: 'all', label: `全部（${MERIDIANS.length}）` },
@@ -364,94 +473,8 @@
         />
       </section>
 
-      <section class="meridian-list">
-        ${
-          filtered.length
-            ? filtered
-                .map((m) => {
-                  const isMastered = studyState.mastered.has(m.id);
-                  const verseSpeak = `${m.verseTitle}。${m.verse.join('')}`;
-                  return `
-                    <article class="meridian-card ${isMastered ? 'is-mastered' : ''}">
-                      ${buildBodySvg(m)}
-                      <div>
-                        <div class="meridian-head">
-                          <div class="meridian-title-line">
-                            <h3>${m.name}</h3>
-                            <span class="m-badge is-red">${m.shichen}</span>
-                            <span class="m-badge is-green">共 ${m.pointCount} 穴</span>
-                            <span class="m-badge">${m.element}</span>
-                          </div>
-                          <div style="display: flex; gap: 6px; align-items: center;">
-                            <button
-                              type="button"
-                              class="speak-btn"
-                              data-speak-text="${escapeAttr(m.name + '，' + m.shichen + '。' + m.route)}"
-                              data-speak-key="route-${m.id}"
-                              data-label-idle="🔊 听循行"
-                            >🔊 听循行</button>
-                            <button type="button" class="master-btn ${isMastered ? 'is-mastered' : ''}" data-master="${m.id}">
-                              ${isMastered ? '✅ 已掌握' : '○ 标记已掌握'}
-                            </button>
-                          </div>
-                        </div>
-
-                        <p class="meridian-route">
-                          <strong>循行与特点：</strong>${m.route}（${m.pair}）
-                        </p>
-
-                        <div class="meridian-verse-box">
-                          <div class="verse-box-head">
-                            <strong>📜 ${m.verseTitle}</strong>
-                            <button
-                              type="button"
-                              class="speak-btn"
-                              data-speak-text="${escapeAttr(verseSpeak)}"
-                              data-speak-key="verse-${m.id}"
-                              data-label-idle="🔊 朗读歌诀"
-                            >🔊 朗读歌诀</button>
-                          </div>
-                          <p
-                            class="is-clickable-speak ${studyState.blurVerses ? 'verse-lines is-blurred' : ''}"
-                            data-speak-text="${escapeAttr(verseSpeak)}"
-                            data-speak-key="verse-txt-${m.id}"
-                            title="点击朗读分经歌诀"
-                          >
-                            ${m.verse.join('<br />')}
-                          </p>
-                        </div>
-
-                        <div class="points-grid">
-                          ${m.keyPoints
-                            .map((p, idx) => {
-                              const ptSpeak = `${p.name}穴。定位：${p.location}。主治：${p.effect}。艾灸或手法：${p.moxa}`;
-                              return `
-                            <div class="point-item">
-                              <div class="point-item-head">
-                                <span class="point-item-name">● ${p.name}</span>
-                                <button
-                                  type="button"
-                                  class="speak-btn speak-btn-mini"
-                                  data-speak-text="${escapeAttr(ptSpeak)}"
-                                  data-speak-key="pt-${m.id}-${idx}"
-                                  data-label-idle="🔊 听"
-                                >🔊 听</button>
-                              </div>
-                              <p><strong>定位：</strong>${p.location}</p>
-                              <p><strong>主治：</strong>${p.effect}</p>
-                              <p class="point-moxa">🔥 艾灸/手法：${p.moxa}</p>
-                            </div>
-                          `;
-                            })
-                            .join('')}
-                        </div>
-                      </div>
-                    </article>
-                  `;
-                })
-                .join('')
-            : `<div class="unavailable-card"><h3>未找到匹配的经络或穴位</h3><p>试试清空搜索关键词或切换到「全部」。</p></div>`
-        }
+      <section class="meridian-list" id="meridianResultsList">
+        ${buildMeridianCardsHtml(filtered)}
       </section>
     `;
 
@@ -515,14 +538,19 @@
 
     const searchInput = document.getElementById('meridianSearchInput');
     if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
+      let isComposing = false;
+      searchInput.addEventListener('compositionstart', () => {
+        isComposing = true;
+      });
+      searchInput.addEventListener('compositionend', (e) => {
+        isComposing = false;
         studyState.search = e.target.value;
-        renderMeridiansView();
-        const next = document.getElementById('meridianSearchInput');
-        if (next) {
-          next.focus();
-          next.setSelectionRange(next.value.length, next.value.length);
-        }
+        updateMeridianResultsOnly();
+      });
+      searchInput.addEventListener('input', (e) => {
+        if (isComposing || e.isComposing) return;
+        studyState.search = e.target.value;
+        updateMeridianResultsOnly();
       });
     }
 
