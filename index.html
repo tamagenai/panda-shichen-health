@@ -46,7 +46,19 @@
         </div>
       </header>
 
-      <main class="workspace-grid">
+      <nav class="mode-nav" id="modeNav" role="tablist" aria-label="アプリ機能切替">
+        <button type="button" class="mode-tab is-active" data-mode="shichen" role="tab" aria-selected="true">
+          🐼 時辰ごとの健康法（十二時辰）
+        </button>
+        <button type="button" class="mode-tab" data-mode="meridians" role="tab" aria-selected="false">
+          🧭 经络穴位与歌诀（十二经·任督·奇穴）
+        </button>
+        <button type="button" class="mode-tab" data-mode="moxa" role="tab" aria-selected="false">
+          🔥 艾灸技能自学
+        </button>
+      </nav>
+
+      <main class="workspace-grid" id="shichenWorkspace">
         <!-- Left: Time Selector & 12-Shichen Interactive Clock -->
         <section class="clock-panel" aria-label="時刻・時辰の選択">
           <div class="panel-heading">
@@ -101,6 +113,21 @@
         </section>
       </main>
 
+      <!-- Meridian & Acupoint Self-Study View -->
+      <section id="meridiansWorkspace" class="study-workspace" hidden></section>
+
+      <!-- Moxibustion Self-Study View -->
+      <section id="moxaWorkspace" class="study-workspace" hidden></section>
+
+      <!-- Lightbox Modal for Illustrations -->
+      <div id="atlasLightbox" class="lightbox-backdrop" hidden role="dialog" aria-modal="true" aria-label="插图放大预览">
+        <div class="lightbox-box">
+          <button type="button" id="closeLightboxBtn" class="btn btn-now lightbox-close">✕ 关闭大图</button>
+          <img id="lightboxImg" src="" alt="" />
+          <p id="lightboxCaption" class="lightbox-caption"></p>
+        </div>
+      </div>
+
       <footer class="app-footer">
         <div class="footer-notes">
           <p>※時辰とは…1日を12分割したうちの一つの時間。現代の約2時間に相当します。</p>
@@ -121,6 +148,8 @@
     </div>
 
     <script src="data.js"></script>
+    <script src="meridians-data.js"></script>
     <script src="app.js"></script>
+    <script src="meridians-ui.js"></script>
   </body>
 </html>

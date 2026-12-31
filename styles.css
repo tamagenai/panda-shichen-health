@@ -734,3 +734,544 @@ body {
     height: 64px;
   }
 }
+
+/* ===== Top Mode Switcher (Shichen / Meridians / Moxibustion) ===== */
+.mode-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mode-tab {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(59, 43, 28, 0.04);
+  transition: all 0.16s ease;
+}
+
+.mode-tab:hover {
+  border-color: var(--gold-accent);
+  color: var(--ink-primary);
+}
+
+.mode-tab.is-active {
+  background: var(--seal-red);
+  color: #fff;
+  border-color: var(--seal-red);
+  box-shadow: 0 4px 14px rgba(194, 73, 51, 0.25);
+}
+
+.study-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.study-workspace[hidden],
+#shichenWorkspace[hidden],
+.lightbox-backdrop[hidden] {
+  display: none !important;
+}
+
+/* Atlas Gallery Banner */
+.atlas-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.atlas-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.atlas-header-row h2 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+}
+
+.atlas-progress-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 8px 14px;
+  min-width: 220px;
+}
+
+.atlas-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 5px;
+}
+
+.atlas-progress-track {
+  height: 8px;
+  background: #e2d6c0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.atlas-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--bamboo-green), #71a279);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.atlas-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.atlas-figure-card {
+  background: #fbf7ee;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  text-align: center;
+  cursor: zoom-in;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.atlas-figure-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-accent);
+}
+
+.atlas-figure-card img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.atlas-figure-card figcaption {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+/* Classic Verses Accordion */
+.verses-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.verses-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.verses-top h3 {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+}
+
+.verses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.verse-card {
+  background: #fbf6ea;
+  border: 1px solid #e6d7ba;
+  border-left: 4px solid var(--seal-red);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.verse-card h4 {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  color: var(--seal-red);
+  margin-bottom: 4px;
+}
+
+.verse-sub {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.verse-lines {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+  line-height: 1.85;
+  margin-bottom: 8px;
+  transition: filter 0.2s ease;
+}
+
+.verse-lines.is-blurred {
+  filter: blur(5px);
+  cursor: pointer;
+  user-select: none;
+}
+
+.verse-lines.is-blurred:hover {
+  filter: none;
+}
+
+.verse-tip {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+/* Filter Toolbar */
+.study-toolbar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.study-search {
+  flex: 1;
+  min-width: 220px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-washi);
+  color: var(--ink-primary);
+}
+
+/* Meridian Detail Cards */
+.meridian-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.meridian-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.meridian-card.is-mastered {
+  border-left: 5px solid var(--bamboo-green);
+}
+
+.meridian-svg-box {
+  background: #fbf7ee;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 10px 8px 6px;
+  text-align: center;
+}
+
+.meridian-svg-box svg {
+  width: 120px;
+  height: 205px;
+  display: block;
+  margin: 0 auto;
+}
+
+.meridian-svg-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.meridian-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.meridian-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meridian-title-line h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--ink-primary);
+}
+
+.m-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.m-badge.is-red {
+  background: rgba(194, 73, 51, 0.1);
+  color: var(--seal-red);
+}
+
+.m-badge.is-green {
+  background: rgba(78, 122, 86, 0.12);
+  color: var(--bamboo-green);
+}
+
+.master-btn {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.master-btn.is-mastered {
+  background: var(--bamboo-green);
+  color: #fff;
+  border-color: var(--bamboo-green);
+}
+
+.meridian-route {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  margin-bottom: 10px;
+}
+
+.meridian-verse-box {
+  background: #fbf6eb;
+  border-left: 3px solid var(--gold-accent);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.meridian-verse-box strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #8f6015;
+  margin-bottom: 4px;
+}
+
+.meridian-verse-box p {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+  line-height: 1.75;
+}
+
+.points-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.point-item {
+  background: var(--bg-washi);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+
+.point-item-name {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--seal-red);
+  margin-bottom: 3px;
+}
+
+.point-item p {
+  color: var(--ink-secondary);
+  margin-bottom: 3px;
+  line-height: 1.5;
+}
+
+.point-moxa {
+  color: var(--bamboo-green) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* Moxibustion Section */
+.moxa-hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.moxa-hero-card img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  cursor: zoom-in;
+  display: block;
+  margin: 12px 0 8px;
+}
+
+.moxa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.moxa-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-top: 3px solid var(--gold-accent);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.moxa-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  margin-bottom: 10px;
+}
+
+.moxa-card ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.recipe-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recipe-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  color: var(--seal-red);
+}
+
+.recipe-target {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.recipe-duration {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--bamboo-green);
+  margin-top: auto;
+}
+
+/* Lightbox */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 20, 16, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+}
+
+.lightbox-box {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  max-width: 900px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.lightbox-box img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.lightbox-close {
+  align-self: flex-end;
+}
+
+.lightbox-caption {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .verses-grid,
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+  .atlas-figures,
+  .moxa-grid,
+  .points-grid {
+    grid-template-columns: 1fr;
+  }
+  .meridian-card {
+    grid-template-columns: 1fr;
+  }
+}
