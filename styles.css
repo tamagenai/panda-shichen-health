@@ -365,6 +365,45 @@ body {
   border-color: var(--border-soft);
 }
 
+.shichen-pill.is-supplement {
+  border-style: dashed;
+  border-color: var(--gold-accent);
+}
+
+.pill-sup {
+  font-size: 0.62rem;
+  margin-left: 2px;
+  color: var(--gold-accent);
+  font-weight: 700;
+}
+
+.shichen-pill.is-selected .pill-sup {
+  color: #fff3d6;
+}
+
+.supplement-badge {
+  background: rgba(200, 146, 59, 0.16);
+  color: #8f6015;
+  border: 1px dashed var(--gold-accent);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.supplement-notice {
+  width: 100%;
+  background: #fff8e8;
+  border: 1px dashed var(--gold-accent);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  color: #7c5210;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 .shichen-pill .pill-top {
   display: block;
   font-family: var(--font-serif);

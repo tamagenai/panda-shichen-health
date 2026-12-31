@@ -189,11 +189,11 @@
       return `
         <button
           type="button"
-          class="shichen-pill ${isSelected ? 'is-selected' : ''} ${!item.available ? 'is-unavailable' : ''}"
+          class="shichen-pill ${isSelected ? 'is-selected' : ''} ${item.isSupplement ? 'is-supplement' : ''}"
           data-id="${item.id}"
-          title="${item.name}（${item.timeLabel}・${item.organShort}）"
+          title="${item.name}（${item.timeLabel}・${item.organShort}${item.isSupplement ? '・PDF未収録の補足' : ''}）"
         >
-          <span class="pill-top">${item.kanji}の刻</span>
+          <span class="pill-top">${item.kanji}の刻${item.isSupplement ? '<sup class="pill-sup">補</sup>' : ''}</span>
           <span class="pill-sub">${item.organShort}</span>
         </button>
       `;
@@ -206,6 +206,15 @@
 
   function renderBanner() {
     const s = getSelectedShichen();
+    const supplementNotice = s.isSupplement
+      ? `
+        <div class="supplement-notice" role="note">
+          <span aria-hidden="true">📝</span>
+          <span><strong>【注記：原稿PDF未収録の補足】</strong>「${s.name}」は元の原稿PDFには収録されていないため、伝統的な十二時辰養生法にもとづき本アプリ用に独自に補足した内容です。</span>
+        </div>
+      `
+      : '';
+
     els.shichenBanner.innerHTML = `
       <div class="banner-left">
         <div class="zodiac-seal" style="background: ${s.accentColor};">
@@ -216,6 +225,7 @@
           <div class="banner-title-row">
             <h2><ruby>${s.kanji}<rt>${s.reading}</rt></ruby>の刻</h2>
             <span class="banner-time-tag">${s.timeLabel}</span>
+            ${s.isSupplement ? '<span class="supplement-badge">※PDF未収録・補足</span>' : ''}
           </div>
           <div class="banner-meridian-row">
             <span class="meridian-chip">経絡：${s.meridianFlow}</span>
@@ -225,6 +235,7 @@
           </div>
         </div>
       </div>
+      ${supplementNotice}
       <div class="panda-tip-box">
         <span aria-hidden="true">🐼</span>
         <span><strong>藩宝（パンバオ）のひとこと：</strong>${s.pandaTip}</span>
