@@ -1275,3 +1275,203 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Acupoint Labels on Atlas & SVG + Chinese TTS Controls ===== */
+.atlas-controls-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-compact {
+  padding: 6px 13px;
+  font-size: 0.8rem;
+}
+
+.speech-rate-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.rate-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rate-btn.is-active {
+  background: var(--seal-red);
+  color: #fff;
+}
+
+.atlas-img-stage {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 8px;
+}
+
+.atlas-img-stage img {
+  width: 100%;
+  max-height: none;
+  height: auto;
+  margin: 0;
+  cursor: zoom-in;
+}
+
+.atlas-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.atlas-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  z-index: 2;
+}
+
+.atlas-pin.is-left {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 5px), -50%);
+}
+
+.atlas-pin.is-right {
+  flex-direction: row;
+  transform: translate(-5px, -50%);
+}
+
+.atlas-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--seal-red);
+  border: 1.5px solid #fffdf8;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.atlas-pin-label {
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--ink-primary);
+  border: 1px solid rgba(194, 73, 51, 0.42);
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(43, 36, 31, 0.14);
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.atlas-pin:hover .atlas-pin-label,
+.atlas-pin.is-speaking .atlas-pin-label {
+  background: var(--seal-red);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+/* Wider SVG box for labeled single-meridian diagrams */
+.meridian-card {
+  grid-template-columns: 225px 1fr;
+}
+
+.meridian-svg-box svg {
+  width: 205px;
+  height: 244px;
+}
+
+.svg-point-tag {
+  cursor: pointer;
+}
+
+.svg-point-tag:hover rect,
+.svg-point-tag.is-speaking rect {
+  fill: var(--seal-red);
+  stroke: var(--seal-red);
+}
+
+.svg-point-tag:hover text,
+.svg-point-tag.is-speaking text {
+  fill: #ffffff;
+}
+
+/* Speech Buttons */
+.verse-card-head,
+.verse-box-head,
+.point-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.speak-btn {
+  border: 1px solid rgba(194, 73, 51, 0.35);
+  background: rgba(194, 73, 51, 0.08);
+  color: var(--seal-red);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.speak-btn:hover,
+.speak-btn.is-speaking {
+  background: var(--seal-red);
+  color: #fff;
+  border-color: var(--seal-red);
+}
+
+.speak-btn-mini {
+  padding: 2px 8px;
+  font-size: 0.72rem;
+}
+
+.is-clickable-speak {
+  cursor: pointer;
+}
+
+.tag-pill.is-clickable-speak {
+  font-family: var(--font-sans);
+}
+
+.tag-pill.is-clickable-speak:hover {
+  background: var(--seal-red);
+  color: #fff;
+  border-color: var(--seal-red);
+}
+
+@media (max-width: 900px) {
+  .meridian-card {
+    grid-template-columns: 1fr;
+  }
+}

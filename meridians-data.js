@@ -597,9 +597,172 @@ window.MeridianStudyData = (function () {
     ],
   };
 
+  // 全身大图上的核心穴位标注（百分比坐标 x%, y%，与正面/背面水墨插图精准对应）
+  const FRONT_ATLAS_PINS = [
+    { name: '印堂', x: 50, y: 12.2, side: 'right' },
+    { name: '迎香', x: 52.8, y: 15.2, side: 'right' },
+    { name: '天突', x: 50, y: 22.8, side: 'right' },
+    { name: '中府', x: 39.5, y: 26.8, side: 'left' },
+    { name: '膻中', x: 50, y: 31.8, side: 'right' },
+    { name: '中脘', x: 50, y: 38.6, side: 'right' },
+    { name: '神阙', x: 50, y: 44.2, side: 'right' },
+    { name: '天枢', x: 44.2, y: 44.2, side: 'left' },
+    { name: '气海', x: 50, y: 47.4, side: 'right' },
+    { name: '关元', x: 50, y: 50.6, side: 'right' },
+    { name: '尺泽', x: 34.2, y: 39.5, side: 'left' },
+    { name: '内关', x: 30.8, y: 48.2, side: 'left' },
+    { name: '神门', x: 69.2, y: 50.4, side: 'right' },
+    { name: '合谷', x: 26.5, y: 53.5, side: 'left' },
+    { name: '血海', x: 46.2, y: 67.5, side: 'left' },
+    { name: '足三里', x: 42.2, y: 76.2, side: 'left' },
+    { name: '阴陵泉', x: 54.4, y: 75.5, side: 'right' },
+    { name: '三阴交', x: 55.2, y: 86.2, side: 'right' },
+    { name: '太冲', x: 44.5, y: 93.2, side: 'left' },
+  ];
+
+  const BACK_ATLAS_PINS = [
+    { name: '百会', x: 50, y: 8.5, side: 'right' },
+    { name: '风池', x: 46.2, y: 17.5, side: 'left' },
+    { name: '大椎', x: 50, y: 21.8, side: 'right' },
+    { name: '肩井', x: 41.2, y: 23.2, side: 'left' },
+    { name: '肺俞', x: 53.4, y: 27.6, side: 'right' },
+    { name: '天宗', x: 39.2, y: 30.5, side: 'left' },
+    { name: '脾俞', x: 53.4, y: 36.8, side: 'right' },
+    { name: '命门', x: 50, y: 42.8, side: 'right' },
+    { name: '肾俞', x: 45.8, y: 42.8, side: 'left' },
+    { name: '腰阳关', x: 50, y: 46.6, side: 'right' },
+    { name: '八髎', x: 53.2, y: 50.8, side: 'right' },
+    { name: '曲池', x: 34.5, y: 39.0, side: 'left' },
+    { name: '外关', x: 30.8, y: 47.8, side: 'left' },
+    { name: '后溪', x: 26.8, y: 54.2, side: 'left' },
+    { name: '委中', x: 44.2, y: 71.2, side: 'left' },
+    { name: '阳陵泉', x: 58.2, y: 73.8, side: 'right' },
+    { name: '承山', x: 44.2, y: 80.5, side: 'left' },
+    { name: '昆仑', x: 57.5, y: 90.2, side: 'right' },
+  ];
+
+  // 单经 SVG 示意图穴位标注坐标（viewBox: 0 0 210 250，人体居中 x=105）
+  const MERIDIAN_SVG_LABELS = {
+    lu: [
+      { x: 96, y: 56, name: '中府', side: 'left' },
+      { x: 76, y: 86, name: '尺泽', side: 'left' },
+      { x: 69, y: 112, name: '列缺', side: 'left' },
+      { x: 64, y: 126, name: '太渊', side: 'left' },
+      { x: 61, y: 138, name: '鱼际', side: 'left' },
+    ],
+    li: [
+      { x: 100, y: 30, name: '迎香', side: 'left' },
+      { x: 84, y: 54, name: '肩髃', side: 'left' },
+      { x: 74, y: 88, name: '曲池', side: 'left' },
+      { x: 70, y: 104, name: '手三里', side: 'left' },
+      { x: 61, y: 132, name: '合谷', side: 'left' },
+    ],
+    st: [
+      { x: 95, y: 108, name: '天枢', side: 'left' },
+      { x: 92, y: 180, name: '足三里', side: 'left' },
+      { x: 91, y: 202, name: '丰隆', side: 'left' },
+      { x: 91, y: 230, name: '内庭', side: 'left' },
+    ],
+    sp: [
+      { x: 100, y: 162, name: '血海', side: 'left' },
+      { x: 100, y: 182, name: '阴陵泉', side: 'left' },
+      { x: 100, y: 210, name: '三阴交', side: 'left' },
+      { x: 99, y: 230, name: '太白/公孙', side: 'left' },
+    ],
+    ht: [
+      { x: 88, y: 66, name: '极泉', side: 'left' },
+      { x: 79, y: 92, name: '少海', side: 'left' },
+      { x: 74, y: 116, name: '通里', side: 'left' },
+      { x: 72, y: 132, name: '神门', side: 'left' },
+    ],
+    si: [
+      { x: 96, y: 28, name: '听宫', side: 'left' },
+      { x: 89, y: 64, name: '天宗', side: 'left' },
+      { x: 73, y: 118, name: '养老', side: 'left' },
+      { x: 70, y: 134, name: '后溪', side: 'left' },
+    ],
+    bl: [
+      { x: 98, y: 66, name: '肺俞', side: 'left' },
+      { x: 98, y: 92, name: '脾俞', side: 'left' },
+      { x: 98, y: 112, name: '肾俞', side: 'left' },
+      { x: 99, y: 132, name: '八髎', side: 'left' },
+      { x: 95, y: 176, name: '委中', side: 'left' },
+      { x: 94, y: 202, name: '承山', side: 'left' },
+      { x: 93, y: 226, name: '昆仑', side: 'left' },
+    ],
+    ki: [
+      { x: 101, y: 206, name: '复溜', side: 'left' },
+      { x: 101, y: 220, name: '太溪', side: 'left' },
+      { x: 112, y: 224, name: '照海', side: 'right' },
+      { x: 101, y: 234, name: '涌泉', side: 'left' },
+    ],
+    pc: [
+      { x: 78, y: 92, name: '曲泽', side: 'left' },
+      { x: 72, y: 116, name: '内关', side: 'left' },
+      { x: 68, y: 130, name: '劳宫', side: 'left' },
+      { x: 65, y: 140, name: '中冲', side: 'left' },
+    ],
+    te: [
+      { x: 97, y: 30, name: '翳风', side: 'left' },
+      { x: 73, y: 108, name: '支沟', side: 'left' },
+      { x: 71, y: 119, name: '外关', side: 'left' },
+      { x: 68, y: 129, name: '阳池', side: 'left' },
+      { x: 65, y: 139, name: '中渚', side: 'left' },
+    ],
+    gb: [
+      { x: 98, y: 36, name: '风池', side: 'left' },
+      { x: 88, y: 50, name: '肩井', side: 'left' },
+      { x: 90, y: 146, name: '风市/中渎', side: 'left' },
+      { x: 90, y: 178, name: '阳陵泉', side: 'left' },
+      { x: 90, y: 212, name: '悬钟', side: 'left' },
+    ],
+    lr: [
+      { x: 92, y: 82, name: '期门', side: 'left' },
+      { x: 88, y: 102, name: '章门', side: 'left' },
+      { x: 98, y: 224, name: '太冲', side: 'left' },
+      { x: 112, y: 232, name: '行间', side: 'right' },
+    ],
+    ren: [
+      { x: 105, y: 50, name: '天突', side: 'right' },
+      { x: 105, y: 74, name: '膻中', side: 'right' },
+      { x: 105, y: 94, name: '中脘', side: 'right' },
+      { x: 105, y: 110, name: '神阙', side: 'left' },
+      { x: 105, y: 122, name: '气海', side: 'right' },
+      { x: 105, y: 134, name: '关元', side: 'left' },
+    ],
+    du: [
+      { x: 105, y: 10, name: '百会', side: 'right' },
+      { x: 105, y: 28, name: '人中', side: 'left' },
+      { x: 105, y: 50, name: '大椎', side: 'right' },
+      { x: 105, y: 106, name: '命门', side: 'right' },
+      { x: 105, y: 124, name: '腰阳关', side: 'left' },
+    ],
+    'extra-head': [
+      { x: 105, y: 11, name: '四神聪', side: 'right' },
+      { x: 105, y: 21, name: '印堂', side: 'left' },
+      { x: 116, y: 23, name: '太阳', side: 'right' },
+      { x: 96, y: 34, name: '安眠穴', side: 'left' },
+    ],
+    'extra-trunk': [
+      { x: 110, y: 52, name: '定喘', side: 'right' },
+      { x: 100, y: 84, name: '华佗夹脊', side: 'left' },
+      { x: 114, y: 118, name: '腰眼', side: 'right' },
+    ],
+    'extra-limbs': [
+      { x: 67, y: 122, name: '腰痛点', side: 'left' },
+      { x: 64, y: 132, name: '落枕穴', side: 'left' },
+      { x: 144, y: 134, name: '八邪', side: 'right' },
+      { x: 95, y: 170, name: '鹤顶/膝眼', side: 'left' },
+      { x: 92, y: 196, name: '胆囊穴', side: 'left' },
+    ],
+  };
+
   return {
     CLASSIC_VERSES,
     MERIDIANS,
     MOXA_GUIDE,
+    FRONT_ATLAS_PINS,
+    BACK_ATLAS_PINS,
+    MERIDIAN_SVG_LABELS,
   };
 })();
