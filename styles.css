@@ -735,7 +735,7 @@ body {
   }
 }
 
-/* ===== Top Mode Switcher (Shichen / Meridians / Moxibustion) ===== */
+/* ===== Top Mode Switcher (6 Cute Distinct Color Themes) ===== */
 .mode-nav {
   display: flex;
   flex-wrap: wrap;
@@ -744,29 +744,85 @@ body {
 }
 
 .mode-tab {
-  background: var(--bg-card);
-  border: 1.5px solid var(--border-soft);
+  background: var(--tab-bg, var(--bg-card));
+  border: 1.5px solid var(--tab-border, var(--border-soft));
   border-radius: 999px;
-  padding: 10px 20px;
+  padding: 10px 18px;
   font-family: var(--font-sans);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  color: var(--ink-secondary);
+  color: var(--tab-ink, var(--ink-secondary));
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(59, 43, 28, 0.04);
-  transition: all 0.16s ease;
+  box-shadow: 0 3px 10px rgba(59, 43, 28, 0.05);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
 .mode-tab:hover {
-  border-color: var(--gold-accent);
-  color: var(--ink-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(59, 43, 28, 0.1);
+  border-color: var(--tab-solid, var(--gold-accent));
 }
 
 .mode-tab.is-active {
-  background: var(--seal-red);
+  background: var(--tab-solid, var(--seal-red));
   color: #fff;
-  border-color: var(--seal-red);
-  box-shadow: 0 4px 14px rgba(194, 73, 51, 0.25);
+  border-color: var(--tab-solid, var(--seal-red));
+  box-shadow: 0 5px 15px var(--tab-glow, rgba(194, 73, 51, 0.28));
+  transform: translateY(-1px);
+}
+
+/* 1. 時辰ごとの健康法 — 暖朱红 */
+.mode-tab[data-mode='shichen'] {
+  --tab-bg: #fdf0ed;
+  --tab-border: #efc6bc;
+  --tab-ink: #a63a26;
+  --tab-solid: #c24933;
+  --tab-glow: rgba(194, 73, 51, 0.3);
+}
+
+/* 2. 经络穴位与歌诀 — 青瓷蓝 */
+.mode-tab[data-mode='meridians'] {
+  --tab-bg: #edf5fb;
+  --tab-border: #bdd8ec;
+  --tab-ink: #2c5b7d;
+  --tab-solid: #3a6f94;
+  --tab-glow: rgba(58, 111, 148, 0.3);
+}
+
+/* 3. 艾灸技能自学 — 艾火暖橘 */
+.mode-tab[data-mode='moxa'] {
+  --tab-bg: #fef4e8;
+  --tab-border: #f0cfa7;
+  --tab-ink: #a85e16;
+  --tab-solid: #d47b24;
+  --tab-glow: rgba(212, 123, 36, 0.3);
+}
+
+/* 4. 八段锦功法 — 竹叶抹茶绿 */
+.mode-tab[data-mode='baduanjin'] {
+  --tab-bg: #ecf6ef;
+  --tab-border: #b8dcbf;
+  --tab-ink: #356744;
+  --tab-solid: #48825a;
+  --tab-glow: rgba(72, 130, 90, 0.3);
+}
+
+/* 5. 咨询熊猫大医生 — 丁香粉紫 */
+.mode-tab[data-mode='doctor'] {
+  --tab-bg: #f5effa;
+  --tab-border: #d7c3ea;
+  --tab-ink: #634482;
+  --tab-solid: #7d5a9e;
+  --tab-glow: rgba(125, 90, 158, 0.3);
+}
+
+/* 6. 体质检测 — 湖水松石青 */
+.mode-tab[data-mode='constitution'] {
+  --tab-bg: #eaf6f5;
+  --tab-border: #b3dcd9;
+  --tab-ink: #216763;
+  --tab-solid: #2e8580;
+  --tab-glow: rgba(46, 133, 128, 0.3);
 }
 
 .study-workspace {
