@@ -1950,3 +1950,370 @@ body {
     align-items: flex-start;
   }
 }
+
+/* ===== Constitution Assessment Module ===== */
+.const-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.const-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  margin-bottom: 6px;
+}
+
+.const-head p {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  margin-bottom: 14px;
+}
+
+.const-resume-bar {
+  background: rgba(78, 122, 86, 0.1);
+  border: 1px solid rgba(78, 122, 86, 0.3);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--bamboo-green);
+}
+
+.const-setup-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+}
+
+.const-form-box {
+  background: var(--bg-washi);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.const-form-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  margin-bottom: 12px;
+}
+
+.const-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.const-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.const-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.const-field input,
+.const-field select {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: #fff;
+  color: var(--ink-primary);
+}
+
+.const-stats-box {
+  margin-top: 12px;
+  background: #fffdf8;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.const-stats-hint {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.const-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+}
+
+.const-stat-item span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.const-stat-item strong {
+  font-size: 0.92rem;
+  color: var(--seal-red);
+}
+
+.const-mode-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.const-mode-opt {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.const-mode-opt.is-selected {
+  border-color: var(--seal-red);
+  background: #fff9f2;
+}
+
+.const-mode-opt p {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.const-auto-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+/* Quiz */
+.const-quiz-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.const-quiz-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.const-q-text {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.const-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.const-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: var(--bg-washi);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.const-opt-btn:hover {
+  border-color: var(--gold-accent);
+  background: #fff9ef;
+}
+
+.const-opt-btn.is-picked {
+  border-color: var(--seal-red);
+  background: rgba(194, 73, 51, 0.08);
+  color: var(--seal-red);
+}
+
+.const-opt-key {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.const-opt-btn.is-picked .const-opt-key {
+  background: var(--seal-red);
+  color: #fff;
+  border-color: var(--seal-red);
+}
+
+.const-quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Result */
+.const-result-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.const-radar-layout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.const-radar-svg {
+  width: 100%;
+  max-width: 300px;
+  display: block;
+  margin: 0 auto;
+}
+
+.const-bars-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.const-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 3px;
+}
+
+.const-daily-tip {
+  background: #fbf6eb;
+  border-left: 4px solid var(--gold-accent);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  margin-top: 6px;
+}
+
+.const-check-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.const-check-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.const-check-chip.is-checked {
+  background: rgba(194, 73, 51, 0.12);
+  border-color: var(--seal-red);
+  color: var(--seal-red);
+  font-weight: 700;
+}
+
+.const-food-hits {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.const-food-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--bg-washi);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+
+.const-food-advice {
+  font-size: 0.8rem;
+  color: var(--seal-red);
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+.const-nature-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.const-nature-tag.is-warm {
+  background: rgba(194, 73, 51, 0.14);
+  color: #a63420;
+}
+
+.const-nature-tag.is-neutral {
+  background: rgba(78, 122, 86, 0.14);
+  color: #36613e;
+}
+
+.const-nature-tag.is-cool {
+  background: rgba(58, 110, 145, 0.14);
+  color: #2c5b7a;
+}
+
+@media (max-width: 860px) {
+  .const-setup-grid,
+  .const-radar-layout {
+    grid-template-columns: 1fr;
+  }
+  .const-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

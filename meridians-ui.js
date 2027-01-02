@@ -39,6 +39,7 @@
     moxaWorkspace: document.getElementById('moxaWorkspace'),
     baduanjinWorkspace: document.getElementById('baduanjinWorkspace'),
     doctorWorkspace: document.getElementById('doctorWorkspace'),
+    constitutionWorkspace: document.getElementById('constitutionWorkspace'),
     shichenFooter: document.getElementById('shichenFooter'),
     studyFooter: document.getElementById('studyFooter'),
     lightbox: document.getElementById('atlasLightbox'),
@@ -1198,6 +1199,7 @@
     els.moxaWorkspace.hidden = mode !== 'moxa';
     els.baduanjinWorkspace.hidden = mode !== 'baduanjin';
     if (els.doctorWorkspace) els.doctorWorkspace.hidden = mode !== 'doctor';
+    if (els.constitutionWorkspace) els.constitutionWorkspace.hidden = mode !== 'constitution';
     if (els.shichenFooter) els.shichenFooter.hidden = mode !== 'shichen';
     if (els.studyFooter) els.studyFooter.hidden = mode === 'shichen';
 
@@ -1205,6 +1207,9 @@
     if (mode === 'moxa') renderMoxaView();
     if (mode === 'baduanjin') renderBaduanjinView();
     if (mode === 'doctor') renderDoctorView();
+    if (mode === 'constitution' && window.ConstitutionUI) {
+      window.ConstitutionUI.render(els.constitutionWorkspace);
+    }
   }
 
   function init() {

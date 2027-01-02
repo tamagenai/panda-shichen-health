@@ -62,6 +62,9 @@
         <button type="button" class="mode-tab" data-mode="doctor" role="tab" aria-selected="false">
           🩺 咨询熊猫大医生
         </button>
+        <button type="button" class="mode-tab" data-mode="constitution" role="tab" aria-selected="false">
+          🧪 体质检测
+        </button>
       </nav>
 
       <main class="workspace-grid" id="shichenWorkspace">
@@ -131,6 +134,9 @@
       <!-- Dr. Panda Consultation View -->
       <section id="doctorWorkspace" class="study-workspace" hidden></section>
 
+      <!-- Constitution Assessment View -->
+      <section id="constitutionWorkspace" class="study-workspace" hidden></section>
+
       <!-- Lightbox Modal for Illustrations -->
       <div id="atlasLightbox" class="lightbox-backdrop" hidden role="dialog" aria-modal="true" aria-label="插图放大预览">
         <div class="lightbox-box">
@@ -171,6 +177,8 @@
     <script src="baduanjin-data.js"></script>
     <script src="baduanjin-music.js"></script>
     <script src="panda-doctor.js"></script>
+    <script src="constitution-data.js"></script>
+    <script src="constitution-ui.js"></script>
     <script src="app.js"></script>
     <script src="meridians-ui.js"></script>
   </body>
