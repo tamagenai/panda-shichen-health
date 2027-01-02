@@ -28,6 +28,12 @@ window.BaduanjinData = (function () {
         '呼气，松开十指，双臂从身体两侧缓缓划弧下落还原，全身放松。',
       ],
       voiceGuide: '第一式，两手托天理三焦。两脚与肩同宽，十指交叉于腹前。慢慢吸气，双手上托至胸前翻掌，向上托举过头顶，拉伸脊柱，略停两秒。缓缓呼气，双臂向两侧划弧下落，沉肩放松。',
+      voiceSteps: [
+        { text: '第一式，两手托天理三焦。两脚与肩同宽，十指交叉放在小腹前，掌心朝上，先静心站稳。', pauseMs: 2200 },
+        { text: '慢慢吸气，双手缓缓上托至胸前翻掌，继续向上托举过头顶，双臂伸直，抬头看手背，充分拉伸脊柱。', pauseMs: 3200 },
+        { text: '略停两秒，感受三焦舒展。', pauseMs: 2400 },
+        { text: '缓缓呼气，松开十指，双臂从身体两侧慢慢划弧下落还原，沉肩坠肘，全身放松。', pauseMs: 2600 },
+      ],
       // Clean expressive posture SVG paths (viewBox 0 0 140 165)
       svg: `
         <circle cx="70" cy="40" r="10" fill="#f1e7d5" stroke="#8a745b" stroke-width="1.8"/>
@@ -49,6 +55,12 @@ window.BaduanjinData = (function () {
         '呼气，重心略起收回左脚还原；换右侧同样动作。',
       ],
       voiceGuide: '第二式，左右开弓似射雕。向左开步下蹲成马步。吸气，左手成八字掌向左推出，右手向右平拉如开硬弓，展肩扩胸，目视左指尖。呼气，放松收回还原，再换右侧练习。',
+      voiceSteps: [
+        { text: '第二式，左右开弓似射雕。左脚向左开一大步，屈膝下蹲成马步，双手胸前搭腕。', pauseMs: 2400 },
+        { text: '慢慢吸气，左手变八字掌向左推出，右手屈肘向右平拉，像拉开一张硬弓，展肩扩胸，目光注视左食指尖。', pauseMs: 3400 },
+        { text: '缓缓呼气，双臂放松，重心略起，收回左脚还原。', pauseMs: 2400 },
+        { text: '接着换右侧开步，右手推出，左手拉弓，动作柔和连贯。', pauseMs: 2800 },
+      ],
       svg: `
         <circle cx="70" cy="44" r="10" fill="#f1e7d5" stroke="#8a745b" stroke-width="1.8"/>
         <path d="M70 54 L70 98 M70 66 L26 66 M70 66 L94 60 L108 66 M70 98 L46 122 L42 148 M70 98 L94 122 L98 148" fill="none" stroke="#2b241f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -69,6 +81,12 @@ window.BaduanjinData = (function () {
         '呼气，双手缓缓落回腹前；换右手上举、左手下按交替练习。',
       ],
       voiceGuide: '第三式，调理脾胃须单举。自然站立，双手置于腹前。吸气，左手翻掌向上托举过头，右手掌心向下按于胯旁，上下对拉牵引脾胃。呼气，双手缓缓回落，再换右侧交替练习。',
+      voiceSteps: [
+        { text: '第三式，调理脾胃须单举。自然站立，双手掌心朝上放在小腹前。', pauseMs: 2200 },
+        { text: '慢慢吸气，左手翻掌向上撑举过头顶，同时右手掌心向下用力按在右胯旁，上下对拉，舒展脾胃。', pauseMs: 3400 },
+        { text: '缓缓呼气，双手慢慢落回小腹前，全身放松。', pauseMs: 2400 },
+        { text: '换右手上举、左手下按，同样上下对拉，一升一降调和脾胃。', pauseMs: 2800 },
+      ],
       svg: `
         <circle cx="70" cy="40" r="10" fill="#f1e7d5" stroke="#8a745b" stroke-width="1.8"/>
         <path d="M70 50 L70 96 M70 62 L52 38 L62 18 M70 62 L92 84 L96 104 M70 96 L58 148 M70 96 L82 148" fill="none" stroke="#2b241f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -89,6 +107,12 @@ window.BaduanjinData = (function () {
         '呼气，头颈与双臂缓缓转回正面放松；换向右后方转头。',
       ],
       voiceGuide: '第四式，五劳七伤往后瞧。自然站立，躯干保持正直。吸气，双臂向外旋展肩，头颈缓缓向左后方转动，目光向后远眺，拉伸颈部与大椎。呼气，慢慢转回正面放松，再换右侧。',
+      voiceSteps: [
+        { text: '第四式，五劳七伤往后瞧。两脚与肩同宽，自然站立，双臂轻垂于身体两侧。', pauseMs: 2200 },
+        { text: '慢慢吸气，双臂向外旋转展肩，躯干保持正直不动，头颈缓缓向左后方转动，眼睛尽力向后下方远眺。', pauseMs: 3400 },
+        { text: '缓缓呼气，头颈和双臂慢慢转回正面，放松颈肩。', pauseMs: 2400 },
+        { text: '再吸气，换向右后方缓缓转头远眺，动作轻柔不着急。', pauseMs: 2800 },
+      ],
       svg: `
         <circle cx="70" cy="40" r="10" fill="#f1e7d5" stroke="#8a745b" stroke-width="1.8"/>
         <path d="M70 50 L70 96 M70 62 L46 92 L40 108 M70 62 L94 92 L100 108 M70 96 L58 148 M70 96 L82 148" fill="none" stroke="#2b241f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -110,6 +134,12 @@ window.BaduanjinData = (function () {
         '换左侧同样俯身划圆摇转（高血压或头晕者幅度宜轻缓）。',
       ],
       voiceGuide: '第五式，摇头摆尾去心火。开步成马步，双手扶于膝上。呼气，上身向右前俯身，向左划圆摇转，尾闾相随摆动，交通心肾去心火。吸气，缓缓回正，再换反方向练习。',
+      voiceSteps: [
+        { text: '第五式，摇头摆尾去心火。两脚开立成马步，双手扶在膝盖上方，先稳住下盘。', pauseMs: 2400 },
+        { text: '缓缓呼气，上身先向右前俯身，经前方向左划圆摇转，同时臀部向反方向轻轻摆动。', pauseMs: 3600 },
+        { text: '慢慢吸气，上身缓缓回正，调匀呼吸。', pauseMs: 2400 },
+        { text: '接着换左侧俯身划圆摇转，交通心肾，清泻心火。', pauseMs: 2800 },
+      ],
       svg: `
         <circle cx="52" cy="54" r="10" fill="#f1e7d5" stroke="#8a745b" stroke-width="1.8"/>
         <path d="M58 62 L72 98 M62 72 L46 106 M66 76 L92 108 M72 98 L44 120 L40 148 M72 98 L96 120 L100 148" fill="none" stroke="#2b241f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -130,6 +160,12 @@ window.BaduanjinData = (function () {
         '吸气，双手沿双腿前侧或向上划弧缓缓起身还原（腰椎间盘突出或高血压者勿过度深弯）。',
       ],
       voiceGuide: '第六式，两手攀足固肾腰。吸气，双手贴于后腰肾俞穴。缓缓呼气，双手沿大腿后侧向下摩运，经委中至脚背攀足，拉伸膀胱经与腰脊。吸气，缓缓直腰起身还原。',
+      voiceSteps: [
+        { text: '第六式，两手攀足固肾腰。自然站立，吸气，双手上举后缓缓下落，贴在后腰肾俞穴上。', pauseMs: 2400 },
+        { text: '缓缓呼气，双手沿着臀部、大腿后侧和委中穴一路向下摩运，俯身攀握脚背或脚尖，拉伸膀胱经。', pauseMs: 3600 },
+        { text: '保持两秒，微微抬头，感受后背与腰部舒展。', pauseMs: 2400 },
+        { text: '慢慢吸气，双手带动上身缓缓直腰起身还原。', pauseMs: 2600 },
+      ],
       svg: `
         <circle cx="96" cy="92" r="9.5" fill="#f1e7d5" stroke="#8a745b" stroke-width="1.8"/>
         <path d="M62 86 Q 82 80 90 92 M84 96 L82 142 M62 86 L62 148 M68 88 L72 148" fill="none" stroke="#2b241f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -150,6 +186,12 @@ window.BaduanjinData = (function () {
         '吸气，左拳变掌外旋抓握成拳收回腰间；换右拳向前冲出交替练习。',
       ],
       voiceGuide: '第七式，攒拳怒目增气力。开步成马步，双拳抱于腰间，脚趾抓地。呼气，左拳向前蓄力冲出，瞪目凝视前方，疏肝增力。吸气，旋腕抓握收拳回腰间，再换右拳冲出。',
+      voiceSteps: [
+        { text: '第七式，攒拳怒目增气力。开步成马步，双手握拳抱在腰间，十个脚趾轻轻抓地。', pauseMs: 2400 },
+        { text: '缓缓呼气，左拳向前蓄力冲出，同时瞪大双眼，怒目直视前方，疏泄肝气。', pauseMs: 3200 },
+        { text: '慢慢吸气，左拳变掌外旋，再用力抓握成拳收回腰间。', pauseMs: 2400 },
+        { text: '换右拳向前蓄力冲出，左右交替，提振全身气力。', pauseMs: 2800 },
+      ],
       svg: `
         <circle cx="70" cy="44" r="10" fill="#f1e7d5" stroke="#8a745b" stroke-width="1.8"/>
         <path d="M70 54 L70 98 M70 66 L32 72 M70 66 L86 84 L78 88 M70 98 L48 122 L44 148 M70 98 L92 122 L96 148" fill="none" stroke="#2b241f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -171,6 +213,12 @@ window.BaduanjinData = (function () {
         '呼气，脚跟轻柔下落轻震地面（切忌用力猛跺，以脊柱微感舒适震动为宜），重复 7 次后进入收势。',
       ],
       voiceGuide: '第八式，背后七颠百病消。两脚并步站立，百会上领。吸气，脚趾抓地，脚跟缓缓提起略停两秒。呼气，脚跟轻柔下落轻震地面，柔和震荡五脏六腑。重复七次，最后叠掌摩腹收势。',
+      voiceSteps: [
+        { text: '第八式，背后七颠百病消。两脚并步站立，百会上领，双臂自然垂于身体两侧。', pauseMs: 2200 },
+        { text: '慢慢吸气，脚趾抓地，两脚跟缓缓提起离地，身体向上拔伸。', pauseMs: 2800 },
+        { text: '略停两秒，稳住重心。', pauseMs: 2000 },
+        { text: '缓缓呼气，脚跟轻柔下落，轻轻震动地面，让柔和的震感传遍脊柱与五脏。连续做七次后，叠掌摩腹收势。', pauseMs: 3000 },
+      ],
       svg: `
         <circle cx="70" cy="36" r="10" fill="#f1e7d5" stroke="#8a745b" stroke-width="1.8"/>
         <path d="M70 46 L70 92 M70 58 L54 96 M70 58 L86 96 M70 92 L62 138 L58 144 M70 92 L78 138 L82 144" fill="none" stroke="#2b241f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>

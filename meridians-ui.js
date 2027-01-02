@@ -8,6 +8,7 @@
     MERIDIAN_SVG_LABELS,
   } = window.MeridianStudyData;
   const { OVERVIEW_VERSE: BDJ_VERSE, FORMS: BDJ_FORMS, SCROLL_PAGES: BDJ_SCROLL_PAGES } = window.BaduanjinData;
+  const ErhuPlayer = window.ErhuMusicPlayer;
   const MASTERED_KEY = 'panda_meridian_mastered_v1';
   const BDJ_DONE_KEY = 'panda_baduanjin_done_v1';
 
@@ -18,9 +19,12 @@
     blurVerses: false,
     showAtlasLabels: true,
     speechRate: 0.88,
+    bdjSpeechRate: 0.65, // 八段锦专属跟练慢速
+    autoErhu: true,
     speakingKey: null,
     guidingBdj: false,
     guidingFormId: null,
+    bdjStepTimer: null,
     bdjScrollIndex: 0,
     mastered: loadSet(MASTERED_KEY),
     bdjDone: loadSet(BDJ_DONE_KEY),
@@ -68,13 +72,20 @@
     });
   }
 
-  function stopSpeech() {
+  function stopSpeech(keepErhu) {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
+    }
+    if (studyState.bdjStepTimer) {
+      clearTimeout(studyState.bdjStepTimer);
+      studyState.bdjStepTimer = null;
     }
     studyState.speakingKey = null;
     studyState.guidingBdj = false;
     studyState.guidingFormId = null;
+    if (!keepErhu && ErhuPlayer && ErhuPlayer.getIsPlaying()) {
+      ErhuPlayer.stop();
+    }
     updateSpeakingButtons();
   }
 
@@ -684,69 +695,104 @@
     updateSpeakingButtons();
   }
 
-  function startBaduanjinGuidedRoutine() {
+  function playBaduanjinSequence(queue, key, isFullRoutine) {
     if (!('speechSynthesis' in window)) {
       alert('当前浏览器暂不支持语音带练，建议使用 Chrome / Edge / Safari。');
       return;
     }
 
-    if (studyState.guidingBdj) {
-      stopSpeech();
+    if (studyState.speakingKey === key) {
+      stopSpeech(false);
       renderBaduanjinView();
       return;
     }
 
-    window.speechSynthesis.cancel();
-    studyState.guidingBdj = true;
+    stopSpeech(true);
+    studyState.speakingKey = key;
+    studyState.guidingBdj = Boolean(isFullRoutine);
 
-    const queue = [
-      { id: null, text: `八段锦全套语音带练现在开始。${BDJ_VERSE.prep}` },
-      ...BDJ_FORMS.map((f) => ({ id: f.id, text: f.voiceGuide })),
-      { id: null, text: `${BDJ_VERSE.closing}。八段锦全套练习圆满完成，辛苦啦！` },
-    ];
+    if (studyState.autoErhu && ErhuPlayer && !ErhuPlayer.getIsPlaying()) {
+      ErhuPlayer.start();
+    }
 
     let idx = 0;
     function speakNext() {
-      if (!studyState.guidingBdj || idx >= queue.length) {
-        studyState.guidingBdj = false;
-        studyState.guidingFormId = null;
+      if (studyState.speakingKey !== key || idx >= queue.length) {
+        stopSpeech(false);
         renderBaduanjinView();
         return;
       }
 
       const step = queue[idx++];
-      studyState.guidingFormId = step.id;
-      if (step.id) {
-        const pageIdx = BDJ_SCROLL_PAGES.findIndex((p) => p.formIds.includes(step.id));
+      studyState.guidingFormId = step.formId || null;
+      if (step.formId) {
+        const pageIdx = BDJ_SCROLL_PAGES.findIndex((p) => p.formIds.includes(step.formId));
         if (pageIdx >= 0) studyState.bdjScrollIndex = pageIdx;
       }
       renderBaduanjinView();
 
-      if (step.id) {
-        const card = document.querySelector(`[data-bdj-card="${step.id}"]`);
+      if (step.formId && isFullRoutine) {
+        const card = document.querySelector(`[data-bdj-card="${step.formId}"]`);
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
       const utter = new SpeechSynthesisUtterance(step.text);
       utter.lang = 'zh-CN';
-      utter.rate = Math.max(0.7, studyState.speechRate - 0.06);
+      utter.rate = studyState.bdjSpeechRate;
       const voice = cachedZhVoice || pickZhVoice();
       if (voice) {
         cachedZhVoice = voice;
         utter.voice = voice;
       }
       utter.onend = () => {
-        if (studyState.guidingBdj) speakNext();
+        if (studyState.speakingKey !== key) return;
+        const pause = step.pauseMs || 2200;
+        studyState.bdjStepTimer = setTimeout(() => {
+          if (studyState.speakingKey === key) speakNext();
+        }, pause);
       };
       utter.onerror = () => {
-        studyState.guidingBdj = false;
-        studyState.guidingFormId = null;
+        stopSpeech(false);
         renderBaduanjinView();
       };
       window.speechSynthesis.speak(utter);
     }
 
     speakNext();
+  }
+
+  function playSingleBaduanjinForm(form) {
+    const steps = (form.voiceSteps || [{ text: form.voiceGuide, pauseMs: 1800 }]).map((s) => ({
+      formId: form.id,
+      text: s.text,
+      pauseMs: s.pauseMs,
+    }));
+    playBaduanjinSequence(steps, `bdj-${form.id}`, false);
+  }
+
+  function startBaduanjinGuidedRoutine() {
+    if (studyState.guidingBdj) {
+      stopSpeech(false);
+      renderBaduanjinView();
+      return;
+    }
+
+    const queue = [
+      { formId: null, text: `八段锦全套慢速语音带练现在开始。${BDJ_VERSE.prep}`, pauseMs: 3200 },
+    ];
+    BDJ_FORMS.forEach((f) => {
+      const steps = f.voiceSteps || [{ text: f.voiceGuide, pauseMs: 2400 }];
+      steps.forEach((s) => {
+        queue.push({ formId: f.id, text: s.text, pauseMs: s.pauseMs });
+      });
+    });
+    queue.push({
+      formId: null,
+      text: `${BDJ_VERSE.closing}。八段锦全套练习圆满完成，辛苦啦！`,
+      pauseMs: 2500,
+    });
+
+    playBaduanjinSequence(queue, 'bdj-full-routine', true);
   }
 
   function renderBaduanjinView() {
@@ -767,11 +813,26 @@
             </p>
           </div>
           <div class="atlas-controls-right">
-            <div class="speech-rate-box">
-              <span>🔊 语速：</span>
-              <button type="button" class="rate-btn ${studyState.speechRate === 0.72 ? 'is-active' : ''}" data-bdj-rate="0.72">慢</button>
-              <button type="button" class="rate-btn ${studyState.speechRate === 0.88 ? 'is-active' : ''}" data-bdj-rate="0.88">中</button>
-              <button type="button" class="rate-btn ${studyState.speechRate === 1.08 ? 'is-active' : ''}" data-bdj-rate="1.08">快</button>
+            <div class="speech-rate-box" title="八段锦专属慢速口令语速">
+              <span>🔊 口令语速：</span>
+              <button type="button" class="rate-btn ${studyState.bdjSpeechRate === 0.55 ? 'is-active' : ''}" data-bdj-rate="0.55">极慢</button>
+              <button type="button" class="rate-btn ${studyState.bdjSpeechRate === 0.65 ? 'is-active' : ''}" data-bdj-rate="0.65">跟练</button>
+              <button type="button" class="rate-btn ${studyState.bdjSpeechRate === 0.78 ? 'is-active' : ''}" data-bdj-rate="0.78">舒缓</button>
+            </div>
+            <div class="erhu-control-box">
+              <button type="button" id="erhuToggleBtn" class="btn ${ErhuPlayer && ErhuPlayer.getIsPlaying() ? 'btn-pdf' : 'btn-now'} btn-compact">
+                ${ErhuPlayer && ErhuPlayer.getIsPlaying() ? '🎻 二胡伴奏：播放中' : '🎻 二胡轻音乐'}
+              </button>
+              <input
+                type="range"
+                id="erhuVolumeSlider"
+                class="erhu-volume-slider"
+                min="0"
+                max="100"
+                value="${ErhuPlayer ? Math.round(ErhuPlayer.getVolume() * 100) : 28}"
+                title="调节二胡背景音量"
+                aria-label="二胡背景音量"
+              />
             </div>
             <button type="button" id="bdjGuidedBtn" class="btn btn-pdf btn-compact">
               ${studyState.guidingBdj ? '⏹ 停止语音带练' : '🎧 开始全套语音带练'}
@@ -871,11 +932,9 @@
                   <div style="display: flex; gap: 6px; align-items: center;">
                     <button
                       type="button"
-                      class="speak-btn speak-btn-mini"
-                      data-speak-text="${escapeAttr(f.voiceGuide)}"
-                      data-speak-key="bdj-${f.id}"
-                      data-label-idle="🔊 听口令"
-                    >🔊 听口令</button>
+                      class="speak-btn speak-btn-mini ${studyState.speakingKey === 'bdj-' + f.id ? 'is-speaking' : ''}"
+                      data-bdj-play="${f.id}"
+                    >${studyState.speakingKey === 'bdj-' + f.id ? '⏹ 停止' : '🔊 听口令'}</button>
                     <button type="button" class="master-btn ${practiced ? 'is-mastered' : ''}" data-bdj-done="${f.id}">
                       ${practiced ? '✅ 已练' : '○ 打卡'}
                     </button>
@@ -902,8 +961,31 @@
     });
     els.baduanjinWorkspace.querySelectorAll('[data-bdj-rate]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        studyState.speechRate = Number(btn.dataset.bdjRate);
+        studyState.bdjSpeechRate = Number(btn.dataset.bdjRate);
         renderBaduanjinView();
+      });
+    });
+
+    const erhuToggleBtn = document.getElementById('erhuToggleBtn');
+    if (erhuToggleBtn && ErhuPlayer) {
+      erhuToggleBtn.addEventListener('click', () => {
+        const playing = ErhuPlayer.toggle();
+        studyState.autoErhu = playing;
+        renderBaduanjinView();
+      });
+    }
+
+    const erhuVol = document.getElementById('erhuVolumeSlider');
+    if (erhuVol && ErhuPlayer) {
+      erhuVol.addEventListener('input', (e) => {
+        ErhuPlayer.setVolume(Number(e.target.value) / 100);
+      });
+    }
+
+    els.baduanjinWorkspace.querySelectorAll('[data-bdj-play]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const form = BDJ_FORMS.find((x) => x.id === btn.dataset.bdjPlay);
+        if (form) playSingleBaduanjinForm(form);
       });
     });
     const goPrev = () => {
