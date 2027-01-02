@@ -777,6 +777,7 @@ body {
 
 .study-workspace[hidden],
 #shichenWorkspace[hidden],
+.app-footer[hidden],
 .lightbox-backdrop[hidden] {
   display: none !important;
 }

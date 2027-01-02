@@ -36,6 +36,8 @@
     meridiansWorkspace: document.getElementById('meridiansWorkspace'),
     moxaWorkspace: document.getElementById('moxaWorkspace'),
     baduanjinWorkspace: document.getElementById('baduanjinWorkspace'),
+    shichenFooter: document.getElementById('shichenFooter'),
+    studyFooter: document.getElementById('studyFooter'),
     lightbox: document.getElementById('atlasLightbox'),
     lightboxImg: document.getElementById('lightboxImg'),
     lightboxCaption: document.getElementById('lightboxCaption'),
@@ -1053,6 +1055,8 @@
     els.meridiansWorkspace.hidden = mode !== 'meridians';
     els.moxaWorkspace.hidden = mode !== 'moxa';
     els.baduanjinWorkspace.hidden = mode !== 'baduanjin';
+    if (els.shichenFooter) els.shichenFooter.hidden = mode !== 'shichen';
+    if (els.studyFooter) els.studyFooter.hidden = mode === 'shichen';
 
     if (mode === 'meridians') renderMeridiansView();
     if (mode === 'moxa') renderMoxaView();
