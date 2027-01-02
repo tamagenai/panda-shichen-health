@@ -59,6 +59,9 @@
         <button type="button" class="mode-tab" data-mode="baduanjin" role="tab" aria-selected="false">
           🧘 八段锦功法
         </button>
+        <button type="button" class="mode-tab" data-mode="doctor" role="tab" aria-selected="false">
+          🩺 咨询熊猫大医生
+        </button>
       </nav>
 
       <main class="workspace-grid" id="shichenWorkspace">
@@ -125,6 +128,9 @@
       <!-- Baduanjin Qigong View -->
       <section id="baduanjinWorkspace" class="study-workspace" hidden></section>
 
+      <!-- Dr. Panda Consultation View -->
+      <section id="doctorWorkspace" class="study-workspace" hidden></section>
+
       <!-- Lightbox Modal for Illustrations -->
       <div id="atlasLightbox" class="lightbox-backdrop" hidden role="dialog" aria-modal="true" aria-label="插图放大预览">
         <div class="lightbox-box">
@@ -154,7 +160,7 @@
 
       <footer class="app-footer" id="studyFooter" hidden>
         <div class="footer-notes">
-          <p>※本板块（经络穴位、艾灸技能、八段锦功法）为中医传统养生自学参考资料（非『人民中国』原稿PDF内容）。</p>
+          <p>※本板块（经络穴位、艾灸技能、八段锦功法、咨询熊猫大医生）为中医传统养生自学参考资料（非『人民中国』原稿PDF内容）。</p>
           <p>※以上内容仅作日常保健与学习参考，不能替代专业医疗诊断与治疗；请结合个人体质与身体状况量力而行。</p>
         </div>
       </footer>
@@ -164,6 +170,7 @@
     <script src="meridians-data.js"></script>
     <script src="baduanjin-data.js"></script>
     <script src="baduanjin-music.js"></script>
+    <script src="panda-doctor.js"></script>
     <script src="app.js"></script>
     <script src="meridians-ui.js"></script>
   </body>

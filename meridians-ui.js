@@ -9,11 +9,12 @@
   } = window.MeridianStudyData;
   const { OVERVIEW_VERSE: BDJ_VERSE, FORMS: BDJ_FORMS, SCROLL_PAGES: BDJ_SCROLL_PAGES } = window.BaduanjinData;
   const ErhuPlayer = window.ErhuMusicPlayer;
+  const PandaDoctor = window.PandaDoctorEngine;
   const MASTERED_KEY = 'panda_meridian_mastered_v1';
   const BDJ_DONE_KEY = 'panda_baduanjin_done_v1';
 
   const studyState = {
-    mode: 'shichen', // shichen | meridians | moxa | baduanjin
+    mode: 'shichen', // shichen | meridians | moxa | baduanjin | doctor
     groupFilter: 'all', // all | twelve | ren | du | extra
     search: '',
     blurVerses: false,
@@ -26,6 +27,7 @@
     guidingFormId: null,
     bdjStepTimer: null,
     bdjScrollIndex: 0,
+    doctorHistory: PandaDoctor ? [PandaDoctor.consult(PandaDoctor.QUICK_QUESTIONS[0])] : [],
     mastered: loadSet(MASTERED_KEY),
     bdjDone: loadSet(BDJ_DONE_KEY),
   };
@@ -36,6 +38,7 @@
     meridiansWorkspace: document.getElementById('meridiansWorkspace'),
     moxaWorkspace: document.getElementById('moxaWorkspace'),
     baduanjinWorkspace: document.getElementById('baduanjinWorkspace'),
+    doctorWorkspace: document.getElementById('doctorWorkspace'),
     shichenFooter: document.getElementById('shichenFooter'),
     studyFooter: document.getElementById('studyFooter'),
     lightbox: document.getElementById('atlasLightbox'),
@@ -1042,6 +1045,145 @@
     updateSpeakingButtons();
   }
 
+  function buildDoctorReplyHtml(ans, idx) {
+    const speakAll = `${ans.intro}。按摩穴位建议：${ans.massage.join('。')}。艾灸建议：${ans.moxa.join('。')}。养生操建议：${ans.exercise.join('。')}。饮食建议：${ans.diet.join('。')}。黄金顺时建议：${ans.shichen}`;
+    return `
+      <article class="doc-thread-card">
+        <div class="doc-user-q">
+          <span class="doc-q-badge">我的提问</span>
+          <p>${escapeAttr(ans.question)}</p>
+        </div>
+
+        <div class="doc-answer-head">
+          <div class="doc-answer-title">
+            <img src="assets/panda-mascot.jpg" alt="熊猫大医生" class="doc-mini-avatar" />
+            <div>
+              <strong>熊猫大医生 · 综合养生处方</strong>
+              <div class="doc-tags">
+                ${ans.tags.map((t) => `<span class="m-badge is-red">${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="speak-btn"
+            data-speak-text="${escapeAttr(speakAll)}"
+            data-speak-key="doc-ans-${idx}"
+            data-label-idle="🔊 听熊猫医生讲解"
+          >🔊 听熊猫医生讲解</button>
+        </div>
+
+        <p class="doc-intro">${ans.intro}</p>
+
+        <div class="doc-rx-grid">
+          <div class="doc-rx-box" style="--rx-accent: #6E5A8A;">
+            <h4>🖐️ 推荐按摩穴位</h4>
+            <ul>${ans.massage.map((x) => `<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="doc-rx-box" style="--rx-accent: #C24933;">
+            <h4>🔥 推荐艾灸部位与时长</h4>
+            <ul>${ans.moxa.map((x) => `<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="doc-rx-box" style="--rx-accent: #4E7A56;">
+            <h4>🧘 推荐八段锦 / 养生操</h4>
+            <ul>${ans.exercise.map((x) => `<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="doc-rx-box" style="--rx-accent: #3E7A74;">
+            <h4>🍵 饮食食疗建议</h4>
+            <ul>${ans.diet.map((x) => `<li>${x}</li>`).join('')}</ul>
+          </div>
+        </div>
+
+        <div class="doc-shichen-box">
+          <strong>🕒 黄金顺时养生：</strong>${ans.shichen}
+        </div>
+        <p class="doc-disclaimer">※熊猫大医生建议基于中医传统养生知识整理，仅供参考学习，不替代执业医师诊断与药物治疗。</p>
+      </article>
+    `;
+  }
+
+  function renderDoctorView() {
+    if (!PandaDoctor || !els.doctorWorkspace) return;
+
+    els.doctorWorkspace.innerHTML = `
+      <section class="doc-hero-card">
+        <div class="doc-hero-top">
+          <img src="assets/panda-mascot.jpg" alt="熊猫大医生" class="doc-hero-avatar" />
+          <div>
+            <h2>🩺 咨询熊猫大医生（中医日常养生问答）</h2>
+            <p>
+              告诉我你最近的身体感受或困扰（如手脚冰凉、失眠多梦、湿气重胃胀、肩颈腰酸、容易感冒上火等），熊猫大医生会结合<strong>按摩穴位、艾灸部位、八段锦动作、食疗与十二时辰</strong>，为你配一份 5 合 1 居家养生建议！
+            </p>
+          </div>
+        </div>
+
+        <form id="doctorForm" class="doc-input-row">
+          <input
+            type="text"
+            id="doctorQuestionInput"
+            class="doc-input"
+            placeholder="例如：我冬天四肢寒冷，教我按摩哪个穴位，艾灸什么地方，做什么操，饮食吃什么合适？"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-pdf">🐼 提问熊猫大医生</button>
+        </form>
+
+        <div class="doc-quick-wrap">
+          <span class="doc-quick-label">💡 常见提问（点击直接咨询）：</span>
+          <div class="doc-quick-chips">
+            ${PandaDoctor.QUICK_QUESTIONS.map(
+              (q, i) => `
+              <button type="button" class="doc-quick-chip" data-doc-quick="${i}">${q.replace(/，教我.*|，该怎么.*|，怎么.*|，推荐.*|，平时.*/, '')}</button>
+            `
+            ).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section id="doctorResultsList" class="doc-results-list">
+        ${studyState.doctorHistory.map((ans, idx) => buildDoctorReplyHtml(ans, idx)).join('')}
+      </section>
+    `;
+
+    const form = document.getElementById('doctorForm');
+    const input = document.getElementById('doctorQuestionInput');
+    const submitQuestion = (qText) => {
+      const text = String(qText || '').trim();
+      if (!text) return;
+      const ans = PandaDoctor.consult(text);
+      if (ans) {
+        studyState.doctorHistory.unshift(ans);
+        if (studyState.doctorHistory.length > 10) studyState.doctorHistory.pop();
+        const listEl = document.getElementById('doctorResultsList');
+        if (listEl) {
+          listEl.innerHTML = studyState.doctorHistory
+            .map((a, i) => buildDoctorReplyHtml(a, i))
+            .join('');
+          bindSpeakTriggers(listEl);
+          updateSpeakingButtons();
+        }
+      }
+      if (input) input.value = '';
+    };
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (input) submitQuestion(input.value);
+      });
+    }
+
+    els.doctorWorkspace.querySelectorAll('[data-doc-quick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = PandaDoctor.QUICK_QUESTIONS[Number(btn.dataset.docQuick)];
+        if (q) submitQuestion(q);
+      });
+    });
+
+    bindSpeakTriggers(els.doctorWorkspace);
+    updateSpeakingButtons();
+  }
+
   function switchMode(mode) {
     stopSpeech();
     studyState.mode = mode;
@@ -1055,12 +1197,14 @@
     els.meridiansWorkspace.hidden = mode !== 'meridians';
     els.moxaWorkspace.hidden = mode !== 'moxa';
     els.baduanjinWorkspace.hidden = mode !== 'baduanjin';
+    if (els.doctorWorkspace) els.doctorWorkspace.hidden = mode !== 'doctor';
     if (els.shichenFooter) els.shichenFooter.hidden = mode !== 'shichen';
     if (els.studyFooter) els.studyFooter.hidden = mode === 'shichen';
 
     if (mode === 'meridians') renderMeridiansView();
     if (mode === 'moxa') renderMoxaView();
     if (mode === 'baduanjin') renderBaduanjinView();
+    if (mode === 'doctor') renderDoctorView();
   }
 
   function init() {
